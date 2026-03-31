@@ -4,7 +4,7 @@ import API_URL from "../config"
 import InputBox from './InputBox'
 import ReactMarkdown from 'react-markdown'
 
-function ChatArea({ currentChat, setCurrentChat, setChats, chats, token }) {
+function ChatArea({ currentChat, setCurrentChat, setChats, chats, token, isPro, onUpgradeNeeded }) {
     const [loading, setLoading] = useState(false)
     const messagesEndRef = useRef(null)
 
@@ -101,6 +101,11 @@ function ChatArea({ currentChat, setCurrentChat, setChats, chats, token }) {
         <div className="chat-area">
             <div className="chat-header">
                 <h3>{currentChat ? currentChat.title : 'Select a chat'}</h3>
+                {!isPro && (
+    <button className="upgrade-header-btn" onClick={onUpgradeNeeded}>
+      ⚡ Upgrade to Pro
+    </button>
+  )}
             </div>
             <div className="chat-messages">
                 {!currentChat && (
