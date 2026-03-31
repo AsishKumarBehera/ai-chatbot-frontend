@@ -110,7 +110,7 @@ function Chat() {
         {/* ← show upgrade button in header for free users */}
         {!isPro && (
   <button
-    className="mobile-upgrade-btn"  {/* ← ADD THIS CLASS */}
+    className="mobile-upgrade-btn" 
     onClick={() => setShowUpgrade(true)}
   >
     ⚡ Upgrade
